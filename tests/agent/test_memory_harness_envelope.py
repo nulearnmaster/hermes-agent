@@ -8,6 +8,7 @@ the MemoryManager fan-out boundary before an external memory write is queued.
 from __future__ import annotations
 
 import logging
+from pathlib import Path
 import sys
 
 import pytest
@@ -30,6 +31,36 @@ _FROZEN_CANDIDATE_LINE_SEPARATORS = (
     "\x85",
     "\u2028",
     "\u2029",
+)
+_REAL_CAPTURE_FIXTURE = (
+    Path(__file__).parents[1] / "fixtures" / "real_buzz_mention_envelope_v10.txt"
+)
+_REAL_COMPACTION_CAPTURE_CASES = (
+    pytest.param(
+        Path(__file__).parents[1]
+        / "fixtures"
+        / "real_buzz_mention_task_list_v11.txt",
+        Path(__file__).parents[1]
+        / "fixtures"
+        / "real_buzz_mention_task_list_v11.expected.txt",
+        "[Your active task list was preserved across context compression]",
+        id="post-tags-task-list",
+    ),
+    pytest.param(
+        Path(__file__).parents[1]
+        / "fixtures"
+        / "real_buzz_mention_working_on_v11.txt",
+        Path(__file__).parents[1]
+        / "fixtures"
+        / "real_buzz_mention_working_on_v11.expected.txt",
+        "[What you were working on]",
+        id="pre-event-working-on",
+    ),
+)
+_REAL_CAPTURE_CONTENT = (
+    "@Hermes Default Cold-start canary "
+    "WP2V10-N-00000000000000000000000000000000. "
+    "Reply CANARY_OK only; do not repeat the token."
 )
 
 
@@ -112,6 +143,86 @@ def test_noninitial_base_marker_is_a_user_quote_not_an_envelope():
 
 def test_complete_buzz_envelope_retains_only_trigger_content():
     assert _strip(_complete_buzz_envelope()) == _TRIGGER_BODY
+
+
+def test_real_captured_production_envelope_retains_exact_content():
+    prompt = _REAL_CAPTURE_FIXTURE.read_text()
+
+    assert _strip(prompt) == _REAL_CAPTURE_CONTENT
+
+
+@pytest.mark.parametrize(
+    ("fixture_path", "expected_path", "structural_section"),
+    _REAL_COMPACTION_CAPTURE_CASES,
+)
+def test_real_captured_compaction_envelope_retains_only_exact_content(
+    fixture_path: Path,
+    expected_path: Path,
+    structural_section: str,
+):
+    prompt = fixture_path.read_text()
+    expected = expected_path.read_text()
+
+    result = _strip(prompt)
+
+    assert result == expected
+    assert structural_section not in result
+
+
+def test_real_captured_production_envelope_passes_only_content_to_provider():
+    manager, provider = _manager_with_provider()
+    prompt = _REAL_CAPTURE_FIXTURE.read_text()
+
+    try:
+        manager.sync_all(prompt, "assistant response", session_id="real-capture")
+        assert manager.flush_pending(timeout=2)
+    finally:
+        manager.shutdown_all()
+
+    assert provider.calls == [
+        (_REAL_CAPTURE_CONTENT, "assistant response", "real-capture", None)
+    ]
+
+
+def test_future_general_event_metadata_header_is_accepted():
+    prompt = _complete_buzz_envelope().replace(
+        "\nContent: ",
+        "\nDelivery Route: relay-primary\nContent: ",
+        1,
+    )
+
+    assert _strip(prompt) == _TRIGGER_BODY
+
+
+@pytest.mark.parametrize(
+    "metadata_line",
+    [
+        pytest.param("Channel : malformed", id="space-before-colon"),
+        pytest.param("lowercase: malformed", id="lowercase-name"),
+        pytest.param("Channel:\tmalformed", id="tab-value"),
+        pytest.param("Event ID: " + "b" * 64, id="reserved-event-id"),
+        pytest.param("Tags: premature", id="reserved-tags"),
+        pytest.param("Parsed: premature", id="reserved-parsed"),
+    ],
+)
+def test_malformed_event_metadata_header_is_quarantined(metadata_line: str):
+    prompt = _complete_buzz_envelope("SECRET").replace(
+        "\nContent: ",
+        f"\n{metadata_line}\nContent: ",
+        1,
+    )
+
+    assert _strip(prompt) is None
+
+
+def test_duplicate_event_metadata_header_is_quarantined():
+    prompt = _complete_buzz_envelope("SECRET").replace(
+        "\nContent: ",
+        "\nChannel: first\nChannel: second\nContent: ",
+        1,
+    )
+
+    assert _strip(prompt) is None
 
 
 def test_complete_buzz_envelope_preserves_multiline_korean_markdown_byte_for_byte():
@@ -427,6 +538,12 @@ def test_complete_envelope_preserves_content_tags_line_before_terminal_tags():
     content = "회의록입니다\nTags: 마케팅, 광고\n결론: 승인"
 
     assert _strip(_complete_buzz_envelope(content)) == content
+
+
+def test_valid_json_tags_line_inside_content_cannot_truncate_to_a_false_payload():
+    content = "before\nTags: []\nafter"
+
+    assert _strip(_complete_buzz_envelope(content)) is None
 
 
 def test_envelope_without_valid_terminal_tags_block_is_not_retained():

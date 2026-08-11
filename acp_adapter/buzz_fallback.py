@@ -40,6 +40,12 @@ _EVENT_ID_LINE_RE = re.compile(
 _CONTENT_LINE_RE = re.compile(_CANDIDATE_LINE_BOUNDARY + r"Content: ")
 _TAGS_LINE_RE = re.compile(_CANDIDATE_LINE_BOUNDARY + r"Tags: \[")
 _EVENT_ID_RE = re.compile(r"[0-9a-f]{64}\Z", re.IGNORECASE)
+_EVENT_METADATA_LINE_RE = re.compile(
+    r"(?P<name>[A-Z][A-Za-z0-9]*(?:[ _-][A-Za-z0-9]+)*): (?P<value>[^\x00-\x1f\x7f]+)\Z"
+)
+_EVENT_METADATA_RESERVED_NAMES = frozenset({"event id", "content", "tags", "parsed"})
+_MAX_EVENT_METADATA_LINES = 32
+_MAX_EVENT_METADATA_LINE_LENGTH = 4096
 _CONTENT_HARNESS_ANCHOR_LINE_RE = re.compile(
     r"(?:\[Base\]|\[Buzz event:.*|Event ID: [0-9a-f]{64}|Content: .*|Tags: \[.*)\Z",
     re.IGNORECASE,
@@ -111,10 +117,45 @@ def extract_single_event_content(prompt_text: str) -> str | None:
     if _EVENT_ID_RE.fullmatch(event_id) is None:
         return None
 
-    content_prefix = "\nContent: "
-    if not event_body.startswith(content_prefix, event_id_end):
+    # Buzz places transport metadata such as Channel/Kind/From/Time between
+    # Event ID and Content. Accept bounded, unique, syntactically strict header
+    # lines so future metadata additions do not silently disable retention.
+    # Approval still stops only at an exact LF-anchored Content field.
+    content_line_prefix = "Content: "
+    metadata_names: set[str] = set()
+    cursor = event_id_end + 1
+    content_start = None
+    for _ in range(_MAX_EVENT_METADATA_LINES + 1):
+        line_end = event_body.find("\n", cursor)
+        if line_end < 0:
+            return None
+        line = event_body[cursor:line_end]
+        if line.startswith(content_line_prefix):
+            content_start = (
+                event_start
+                + len(_MENTION_MARKER)
+                + cursor
+                + len(content_line_prefix)
+            )
+            break
+        if len(metadata_names) >= _MAX_EVENT_METADATA_LINES:
+            return None
+        if len(line) > _MAX_EVENT_METADATA_LINE_LENGTH:
+            return None
+        metadata_match = _EVENT_METADATA_LINE_RE.fullmatch(line)
+        if metadata_match is None:
+            return None
+        metadata_name = metadata_match.group("name").casefold()
+        if (
+            metadata_name in _EVENT_METADATA_RESERVED_NAMES
+            or metadata_name in metadata_names
+        ):
+            return None
+        metadata_names.add(metadata_name)
+        cursor = line_end + 1
+
+    if content_start is None:
         return None
-    content_start = event_start + len(_MENTION_MARKER) + event_id_end + len(content_prefix)
     terminal_tags_start = None
     for match in re.finditer(r"^Tags: (\[.*)$", prompt_text[content_start:], re.MULTILINE):
         tags_start = content_start + match.start()
@@ -126,12 +167,12 @@ def extract_single_event_content(prompt_text: str) -> str | None:
         if not isinstance(parsed_tags, list):
             continue
 
-        trailer = prompt_text[content_start + match.end():]
-        if trailer in ("", "\n") or all(
-            line.startswith("Parsed:")
-            for line in trailer.removeprefix("\n").removesuffix("\n").split("\n")
-        ):
-            terminal_tags_start = tags_start
+        # Use the last valid JSON-list Tags line. Buzz can append non-event
+        # structural sections after Tags/Parsed during context compression.
+        # Choosing the last candidate is also security-significant: an earlier
+        # user-authored ``Tags: []`` remains inside ``content`` and is rejected
+        # by the harness-anchor check below instead of truncating the payload.
+        terminal_tags_start = tags_start
 
     if terminal_tags_start is None:
         return None

@@ -1,0 +1,416 @@
+[Base]
+redacted prelude line 1
+
+## redacted heading 2
+
+redacted prelude line 3
+
+redacted prelude line 4
+
+## redacted heading 5
+
+redacted prelude line 6
+
+redacted prelude line 7
+redacted prelude line 8
+redacted prelude line 9
+redacted prelude line 10
+redacted prelude line 11
+redacted prelude line 12
+redacted prelude line 13
+redacted prelude line 14
+redacted prelude line 15
+redacted prelude line 16
+redacted prelude line 17
+redacted prelude line 18
+redacted prelude line 19
+redacted prelude line 20
+redacted prelude line 21
+redacted prelude line 22
+
+redacted prelude line 23
+
+redacted prelude line 24
+
+redacted prelude line 25
+
+## redacted heading 26
+
+redacted prelude line 27
+
+redacted prelude line 28
+
+redacted prelude line 29
+
+redacted prelude line 30
+
+## redacted heading 31
+
+### redacted heading 32
+
+redacted prelude line 33
+redacted prelude line 34
+redacted prelude line 35
+redacted prelude line 36
+redacted prelude line 37
+
+### redacted heading 38
+
+redacted prelude line 39
+redacted prelude line 40
+
+### redacted heading 41
+
+redacted prelude line 42
+
+redacted prelude line 43
+
+redacted prelude line 44
+
+redacted prelude line 45
+
+redacted prelude line 46
+
+### redacted heading 47
+
+redacted prelude line 48
+redacted prelude line 49
+redacted prelude line 50
+redacted prelude line 51
+redacted prelude line 52
+redacted prelude line 53
+redacted prelude line 54
+redacted prelude line 55
+redacted prelude line 56
+redacted prelude line 57
+redacted prelude line 58
+redacted prelude line 59
+
+## redacted heading 60
+
+redacted prelude line 61
+redacted prelude line 62
+redacted prelude line 63
+redacted prelude line 64
+
+## redacted heading 65
+
+redacted prelude line 66
+
+redacted prelude line 67
+redacted prelude line 68
+redacted prelude line 69
+redacted prelude line 70
+redacted prelude line 71
+redacted prelude line 72
+redacted prelude line 73
+redacted prelude line 74
+redacted prelude line 75
+
+redacted prelude line 76
+
+redacted prelude line 77
+
+## redacted heading 78
+
+redacted prelude line 79
+
+redacted prelude line 80
+redacted prelude line 81
+redacted prelude line 82
+redacted prelude line 83
+redacted prelude line 84
+
+## redacted heading 85
+
+redacted prelude line 86
+
+redacted prelude line 87
+redacted prelude line 88
+redacted prelude line 89
+redacted prelude line 90
+redacted prelude line 91
+redacted prelude line 92
+redacted prelude line 93
+redacted prelude line 94
+redacted prelude line 95
+redacted prelude line 96
+
+## redacted heading 97
+
+redacted prelude line 98
+redacted prelude line 99
+
+## redacted heading 100
+
+redacted prelude line 101
+
+redacted prelude line 102
+[System]
+redacted prelude line 103
+[Agent Memory — core]
+redacted prelude line 104
+[Context]
+redacted prelude line 105
+redacted prelude line 106
+redacted prelude line 107
+redacted prelude line 108
+[Thread Context (13 of 155 messages, truncated)]
+redacted prelude line 109
+redacted prelude line 110
+
+redacted prelude line 111
+
+redacted prelude line 112
+
+redacted prelude line 113
+redacted prelude line 114
+redacted prelude line 115
+
+redacted prelude line 116
+
+redacted prelude line 117
+
+redacted prelude line 118
+redacted prelude line 119
+redacted prelude line 120
+redacted prelude line 121
+redacted prelude line 122
+
+redacted prelude line 123
+
+redacted prelude line 124
+redacted prelude line 125
+
+redacted prelude line 126
+
+## redacted heading 127
+redacted prelude line 128
+redacted prelude line 129
+redacted prelude line 130
+
+## redacted heading 131
+redacted prelude line 132
+
+## redacted heading 133
+redacted prelude line 134
+
+redacted prelude line 135
+
+redacted prelude line 136
+
+redacted prelude line 137
+
+### redacted heading 138
+redacted prelude line 139
+redacted prelude line 140
+redacted prelude line 141
+
+### redacted heading 142
+redacted prelude line 143
+redacted prelude line 144
+redacted prelude line 145
+
+redacted prelude line 146
+
+redacted prelude line 147
+redacted prelude line 148
+redacted prelude line 149
+redacted prelude line 150
+redacted prelude line 151
+redacted prelude line 152
+
+redacted prelude line 153
+
+redacted prelude line 154
+
+redacted prelude line 155
+
+redacted prelude line 156
+redacted prelude line 157
+
+## redacted heading 158
+
+redacted prelude line 159
+redacted prelude line 160
+
+redacted prelude line 161
+redacted prelude line 162
+
+redacted prelude line 163
+
+redacted prelude line 164
+redacted prelude line 165
+redacted prelude line 166
+redacted prelude line 167
+redacted prelude line 168
+
+redacted prelude line 169
+redacted prelude line 170
+redacted prelude line 171
+redacted prelude line 172
+
+## redacted heading 173
+
+redacted prelude line 174
+
+redacted prelude line 175
+redacted prelude line 176
+redacted prelude line 177
+redacted prelude line 178
+
+redacted prelude line 179
+
+redacted prelude line 180
+redacted prelude line 181
+
+redacted prelude line 182
+
+## redacted heading 183
+
+redacted prelude line 184
+
+redacted prelude line 185
+
+## redacted heading 186
+
+redacted prelude line 187
+redacted prelude line 188
+redacted prelude line 189
+redacted prelude line 190
+
+## redacted heading 191
+
+redacted prelude line 192
+redacted prelude line 193
+redacted prelude line 194
+redacted prelude line 195
+redacted prelude line 196
+
+redacted prelude line 197
+
+redacted prelude line 198
+
+redacted prelude line 199
+
+redacted prelude line 200
+redacted prelude line 201
+redacted prelude line 202
+redacted prelude line 203
+
+redacted prelude line 204
+
+redacted prelude line 205
+
+redacted prelude line 206
+
+redacted prelude line 207
+
+redacted prelude line 208
+redacted prelude line 209
+
+## redacted heading 210
+redacted prelude line 211
+redacted prelude line 212
+
+## redacted heading 213
+redacted prelude line 214
+redacted prelude line 215
+
+## redacted heading 216
+redacted prelude line 217
+redacted prelude line 218
+redacted prelude line 219
+
+redacted prelude line 220
+
+redacted prelude line 221
+
+redacted prelude line 222
+redacted prelude line 223
+
+redacted prelude line 224
+redacted prelude line 225
+
+redacted prelude line 226
+redacted prelude line 227
+
+redacted prelude line 228
+redacted prelude line 229
+
+redacted prelude line 230
+
+redacted prelude line 231
+
+redacted prelude line 232
+
+redacted prelude line 233
+redacted prelude line 234
+redacted prelude line 235
+
+redacted prelude line 236
+
+redacted prelude line 237
+redacted prelude line 238
+redacted prelude line 239
+redacted prelude line 240
+redacted prelude line 241
+
+redacted prelude line 242
+
+redacted prelude line 243
+
+## redacted heading 244
+
+redacted prelude line 245
+redacted prelude line 246
+redacted prelude line 247
+redacted prelude line 248
+redacted prelude line 249
+redacted prelude line 250
+redacted prelude line 251
+redacted prelude line 252
+
+redacted prelude line 253
+
+## redacted heading 254
+
+redacted prelude line 255
+redacted prelude line 256
+redacted prelude line 257
+redacted prelude line 258
+
+## redacted heading 259
+
+redacted prelude line 260
+
+## redacted heading 261
+
+redacted prelude line 262
+
+redacted prelude line 263
+
+redacted prelude line 264
+
+redacted prelude line 265
+
+## redacted heading 266
+
+redacted prelude line 267
+
+redacted prelude line 268
+
+redacted prelude line 269
+[Buzz event: @mention]
+Event ID: 0000000000000000000000000000000000000000000000000000000000000001
+Channel: Redacted channel (#00000000-0000-4000-8000-000000000001)
+Kind: 9
+From: Redacted actor (npub: npub1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq, hex: 0000000000000000000000000000000000000000000000000000000000000000)
+Time: 2026-01-15T00:00:00+00:00
+Content: captured compaction task-list payload
+Tags: [["h","00000000-0000-4000-8000-000000000001"],["e","0000000000000000000000000000000000000000000000000000000000000003","","reply"],["p","0000000000000000000000000000000000000000000000000000000000000004"],["p","0000000000000000000000000000000000000000000000000000000000000005"],["p","0000000000000000000000000000000000000000000000000000000000000006"],["auth","0000000000000000000000000000000000000000000000000000000000000007","","00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001"]]
+Parsed: parent=0000000000000000000000000000000000000000000000000000000000000008, root=0000000000000000000000000000000000000000000000000000000000000008, mentions=[]
+
+[Your active task list was preserved across context compression]
+- [>] redacted task 1
+- [ ] redacted task 2
