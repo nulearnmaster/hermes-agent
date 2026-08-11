@@ -522,6 +522,22 @@ class MemoryManager:
         """
         return extract_user_instruction_from_skill_message(text)
 
+    @staticmethod
+    def _strip_harness_envelope(text: str) -> Optional[str]:
+        """Return retainable content from a Buzz harness prompt, or ``None``.
+
+        Parsing and harness-candidate classification belong to the ACP adapter,
+        ensuring publication and retention paths cannot diverge as envelope
+        syntax evolves.  ``None`` means that an anchored envelope was malformed
+        or empty and must be withheld from automatic long-term retention.
+        """
+        # Keep Buzz marker ownership in the ACP adapter.  This import stays
+        # local because agent -> acp_adapter at module import time can create
+        # a reverse dependency during ACP startup.
+        from acp_adapter.buzz_fallback import extract_single_event_content
+
+        return extract_single_event_content(text)
+
     def prefetch_all(self, query: str, *, session_id: str = "") -> str:
         """Collect prefetch context from all providers.
 
@@ -664,7 +680,13 @@ class MemoryManager:
         if not providers:
             return
 
-        clean_user_content = self._strip_skill_scaffolding(user_content)
+        envelope_content = self._strip_harness_envelope(user_content)
+        if envelope_content is None:
+            logger.warning(
+                "Memory harness envelope retention skipped: malformed or empty content"
+            )
+            return
+        clean_user_content = self._strip_skill_scaffolding(envelope_content)
         if not clean_user_content:
             return
         user_content = clean_user_content
